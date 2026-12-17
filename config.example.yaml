@@ -1,0 +1,114 @@
+# Configuração heurística do FreeTab
+# As regras em `rules` são avaliadas em ordem: a primeira que casar vence.
+
+defaults:
+  archive_dir: "./archives"
+  # Padrão do arquivo Markdown: suporta {date} (YYYY-MM-DD) e {category}
+  archive_file_pattern: "{date}.md"
+  skip_pinned: true
+  skip_active: false
+  skip_audible: true
+  # Fecha/arquiva URLs duplicadas mantendo a primeira ocorrência
+  deduplicate: true
+
+rules:
+  - name: "Papers & Conferências de Redes"
+    match:
+      domains:
+        # Bibliotecas digitais e preprints
+        - "ieeexplore.ieee.org"
+        - "*.ieee.org"
+        - "dl.acm.org"
+        - "*.acm.org"
+        - "arxiv.org"
+        - "usenix.org"
+        - "*.usenix.org"
+        - "mdpi.com"
+        - "*.mdpi.com"
+        - "link.springer.com"
+        - "sciencedirect.com"
+        - "*.sciencedirect.com"
+        - "dl.ifip.org"
+        - "scholar.google.com"
+        - "dblp.org"
+        # Conferências e padrões de redes (SIGCOMM, INFOCOM, NSDI, IETF/RFC)
+        - "conferences.sigcomm.org"
+        - "*.sigcomm.org"
+        - "infocom*.ieee-infocom.org"
+        - "rfc-editor.org"
+        - "datatracker.ietf.org"
+        - "*.ietf.org"
+    action: group
+    group_name: "Papers"
+    color: "purple"
+    collapsed: false
+
+  - name: "Dev & Código"
+    match:
+      domains:
+        - "github.com"
+        - "*.github.io"
+        - "gitlab.com"
+        - "stackoverflow.com"
+        - "localhost"
+    action: group
+    group_name: "Dev"
+    color: "blue"
+    collapsed: false
+
+  - name: "Documentação & Referência"
+    match:
+      domains:
+        - "docs.python.org"
+        - "developer.mozilla.org"
+        - "*.readthedocs.io"
+      title_contains:
+        - "Documentation"
+        - "API Reference"
+    action: group
+    group_name: "Docs"
+    color: "cyan"
+    collapsed: true
+
+  - name: "Comunicação & Trabalho"
+    match:
+      domains:
+        - "mail.google.com"
+        - "calendar.google.com"
+        - "meet.google.com"
+        - "app.slack.com"
+        - "*.atlassian.net"
+    action: group
+    group_name: "Trabalho"
+    color: "green"
+    collapsed: false
+
+  - name: "Leitura para depois (arquivar)"
+    match:
+      domains:
+        - "medium.com"
+        - "*.substack.com"
+        - "news.ycombinator.com"
+        - "dev.to"
+    action: archive
+    category: "Leitura"
+    close_tabs: true
+
+  - name: "Vídeos e entretenimento (arquivar se não estiver tocando)"
+    match:
+      domains:
+        - "youtube.com"
+        - "*.youtube.com"
+        - "reddit.com"
+        - "*.reddit.com"
+    action: archive
+    category: "Entretenimento"
+    close_tabs: true
+
+# Opcional: comportamento para guias que não casaram com nenhuma regra
+fallback:
+  # Opções: "ignore" ou "group_by_domain"
+  action: "group_by_domain"
+  min_tabs_per_domain: 3
+  color: "grey"
+  collapsed: true
